@@ -1,0 +1,33 @@
+{
+  "type_to_category": {
+    "korean_restaurant": "korean",
+    "japanese_restaurant": "japanese",
+    "sushi_restaurant": "japanese",
+    "ramen_restaurant": "japanese",
+    "chinese_restaurant": "chinese",
+    "steak_house": "steak_casual",
+    "american_restaurant": "steak_casual",
+    "seafood_restaurant": "seafood_local",
+    "bar": "bar_pub",
+    "pub": "bar_pub",
+    "night_club": "bar_pub",
+    "wine_bar": "bar_pub",
+    "cafe": "cafe_dessert",
+    "coffee_shop": "cafe_dessert",
+    "bakery": "cafe_dessert",
+    "ice_cream_shop": "cafe_dessert",
+    "fast_food_restaurant": "fastfood_burger",
+    "hamburger_restaurant": "fastfood_burger",
+    "italian_restaurant": "italian_pizza",
+    "pizza_restaurant": "italian_pizza",
+    "mexican_restaurant": "mexican_taco",
+    "thai_restaurant": "thai_vietnamese",
+    "vietnamese_restaurant": "thai_vietnamese",
+    "vegan_restaurant": "brunch_vegan",
+    "vegetarian_restaurant": "brunch_vegan",
+    "brunch_restaurant": "brunch_vegan",
+    "hawaiian_restaurant": "hawaiian",
+    "buffet_restaurant": "buffet_seafoodboil"
+  },
+  "default_category": "other"
+}

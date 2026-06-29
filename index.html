@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+    <title>MMM 하와이 주변 음식점</title>
+
+    <!-- 구글 폰트 (Reckless Neue→DM Serif Display, Saans→Inter 대체) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- 전체 스타일 -->
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body>
+    <div class="app-container">
+      <!-- ===== 헤더 ===== -->
+      <header class="app-header">
+        <h1 data-i18n="appTitle">🌺 MMM 하와이 주변 음식점</h1>
+        <div class="header-buttons">
+          <button id="filter-toggle" class="pill-btn filter-toggle-btn" data-i18n="filterTitle">
+            필터
+          </button>
+          <button id="lang-toggle" class="pill-btn">EN</button>
+        </div>
+      </header>
+
+      <!-- ===== 본문 (사이드바 + 지도) ===== -->
+      <div class="app-body">
+        <!-- 모바일에서 사이드바 열렸을 때 뒤 어두운 배경 -->
+        <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+        <!-- 사이드바 (필터/검색/범례) -->
+        <aside id="sidebar" class="sidebar">
+          <!-- 검색 -->
+          <div class="sidebar-section">
+            <input
+              type="text"
+              id="search-input"
+              class="search-box"
+              data-i18n-placeholder="searchPlaceholder"
+              placeholder="음식점 이름 검색..."
+            />
+          </div>
+
+          <!-- 검색 범위 -->
+          <div class="sidebar-section">
+            <h2><span data-i18n="searchRange">검색 범위</span></h2>
+            <select id="radius-select" class="radius-select"></select>
+          </div>
+
+          <!-- 카테고리 필터 -->
+          <div class="sidebar-section">
+            <h2>
+              <span data-i18n="categoryTitle">카테고리</span>
+              <span>
+                <button id="select-all" class="text-btn" data-i18n="selectAll">전체 선택</button>
+                <button id="deselect-all" class="text-btn" data-i18n="deselectAll">전체 해제</button>
+              </span>
+            </h2>
+            <!-- JS(app.js)가 체크박스를 여기에 채웁니다 -->
+            <div id="category-filters"></div>
+          </div>
+
+          <!-- 영업중만 보기 -->
+          <div class="sidebar-section">
+            <label class="filter-item">
+              <input type="checkbox" id="open-now-toggle" />
+              <span data-i18n="openNow">영업중만 보기</span>
+            </label>
+          </div>
+
+          <!-- 가격대 필터 -->
+          <div class="sidebar-section">
+            <h2><span data-i18n="priceFilter">가격대</span></h2>
+            <!-- JS가 $ $$ $$$ $$$$ 체크박스를 여기에 채웁니다 -->
+            <div id="price-filters" class="price-row"></div>
+          </div>
+
+          <!-- 범례 -->
+          <div class="sidebar-section">
+            <h2><span data-i18n="legend">범례</span></h2>
+            <div id="legend-items" class="legend-items"></div>
+          </div>
+        </aside>
+
+        <!-- 지도 -->
+        <div class="map-container">
+          <div id="map"></div>
+
+          <!-- 로딩 표시 -->
+          <div id="loading" class="loading">
+            <div class="spinner"></div>
+            <p data-i18n="loading">음식점을 불러오는 중...</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== 하단 상태바 ===== -->
+      <footer id="status-bar" class="status-bar">📍 기준: 힐튼 하와이안 빌리지 · 반경 10km</footer>
+    </div>
+
+    <!-- =========================================================
+         스크립트 로딩 (순서 중요!)
+         1) config.js : 내 API 키 (직접 만들어야 함)
+         2) 우리 코드들 (constants → ... → app)
+         3) markerClusterer 라이브러리 (핀 묶기)
+         * 구글 지도 스크립트는 app.js 가 동적으로 불러옵니다.
+         ========================================================= -->
+    <script src="config.js"></script>
+    <script src="js/constants.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/favorites.js"></script>
+    <script src="js/places.js"></script>
+    <script src="js/filters.js"></script>
+    <script src="js/map.js"></script>
+    <script src="https://unpkg.com/@googlemaps/markerclusterer/dist/index.min.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
